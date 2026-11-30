@@ -1,0 +1,685 @@
+
+/* =========================================
+   RESEARCHER ACCESS BUTTON
+   ========================================= */
+
+.welcome-page .welcome-header {
+  position: relative;
+}
+
+.welcome-page .welcome-header .researcher-access {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  z-index: 10;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 10px 16px;
+
+  background: #fff7eb;
+  color: #392e22;
+
+  border: 1px solid #c9a574;
+  border-radius: 8px;
+
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.welcome-page .welcome-header .researcher-access:hover {
+  background: #f5e4cb;
+}
+
+
+/* =========================================
+   FULL-SCREEN DASHBOARD
+   ========================================= */
+
+.research-dashboard {
+  position: fixed;
+  inset: 0;
+
+  box-sizing: border-box;
+
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+
+  height: 100vh;
+  height: 100dvh;
+
+  margin: 0;
+  padding: clamp(16px, 4vw, 48px);
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  background: #fff7eb;
+  color: #392e22;
+
+  font-family: inherit;
+  font-size: 16px;
+  text-align: left;
+}
+
+.research-dashboard * {
+  box-sizing: border-box;
+}
+
+
+/* =========================================
+   DASHBOARD HEADER
+   ========================================= */
+
+.research-header {
+  width: 100%;
+  background: #f2d2a0;
+
+  padding: 24px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+}
+
+.research-header h1 {
+  font-size: clamp(24px, 4vw, 40px);
+  margin: 16px 0 8px;
+}
+
+.research-header p {
+  margin: 12px 0;
+}
+
+
+/* =========================================
+   BUTTONS AND INPUTS
+   ========================================= */
+
+.research-dashboard button,
+.research-dashboard input,
+.research-dashboard select {
+  font: inherit;
+  padding: 10px 14px;
+
+  border: 1px solid #a88a64;
+  border-radius: 8px;
+
+  color: #392e22;
+  background: white;
+}
+
+.research-dashboard button {
+  background: #a9e8b4;
+  cursor: pointer;
+  font-weight: 600;
+
+  transition: background 0.2s ease;
+}
+
+.research-dashboard button:hover:not(:disabled) {
+  background: #94dba2;
+}
+
+.research-dashboard button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.research-dashboard button:focus-visible,
+.research-dashboard input:focus-visible,
+.research-dashboard select:focus-visible {
+  outline: 2px solid #8a6740;
+  outline-offset: 3px;
+}
+
+
+/* =========================================
+   RESEARCHER LOGIN
+   ========================================= */
+
+.research-login,
+.research-detail {
+  background: white;
+  border: 1px solid #e8c28f;
+  border-radius: 16px;
+
+  padding: 24px;
+  margin: 20px 0;
+}
+
+.research-login {
+  width: 100%;
+  max-width: 440px;
+
+  margin: 40px auto;
+  padding: 32px;
+
+  display: grid;
+  gap: 14px;
+}
+
+.research-login h2 {
+  margin: 0 0 16px;
+}
+
+.research-login input,
+.research-login button {
+  width: 100%;
+}
+
+
+/* =========================================
+   OVERVIEW STATISTICS
+   ========================================= */
+
+.research-metrics {
+  display: grid;
+
+  grid-template-columns:
+    repeat(auto-fit, minmax(180px, 1fr));
+
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.research-metrics article {
+  background: white;
+  border: 1px solid #e8c28f;
+  border-radius: 12px;
+
+  padding: 24px;
+
+  display: grid;
+  gap: 8px;
+}
+
+.research-metrics strong {
+  font-size: 36px;
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   SEARCH, FILTER AND EXPORT
+   ========================================= */
+
+.research-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+
+  width: 100%;
+  gap: 12px;
+}
+
+.research-tools input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.research-tools select,
+.research-tools button {
+  flex-shrink: 0;
+}
+
+
+/* =========================================
+   SECTION HEADINGS
+   ========================================= */
+
+.research-section-heading {
+  margin: 28px 0 18px;
+}
+
+.research-section-heading h2 {
+  font-size: 26px;
+  margin: 0 0 10px;
+}
+
+.research-section-heading p {
+  margin: 8px 0;
+}
+
+.research-note {
+  color: #806e58;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.research-empty {
+  padding: 24px;
+  text-align: center;
+}
+
+
+/* =========================================
+   SESSION TABLE
+   ========================================= */
+
+.research-table {
+  width: 100%;
+  overflow: auto;
+
+  background: white;
+  border: 1px solid #e8c28f;
+  border-radius: 12px;
+}
+
+.research-table table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+}
+
+.research-table th,
+.research-table td {
+  padding: 16px 20px;
+  text-align: left;
+
+  border-bottom: 1px solid #eee0cc;
+  overflow-wrap: anywhere;
+}
+
+.research-table th {
+  background: #f2d2a0;
+  font-weight: 700;
+}
+
+.research-table tbody tr:hover {
+  background: #fff9ef;
+}
+
+.research-table td button {
+  white-space: nowrap;
+}
+
+
+/* =========================================
+   INDIVIDUAL SESSION DETAILS
+   ========================================= */
+
+.research-session {
+  width: 100%;
+  margin-top: 24px;
+}
+
+.research-session-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.research-session-title {
+  font-size: 32px;
+  margin: 24px 0 16px;
+}
+
+.research-session > p {
+  margin: 8px 0;
+}
+
+.research-pages-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 16px;
+  margin: 32px 0 20px;
+}
+
+.research-pages-heading h2 {
+  font-size: 26px;
+  margin: 0;
+}
+
+.research-page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+
+/* =========================================
+   EXPANDABLE STORYBOOK PAGES
+   ========================================= */
+
+.research-page-card {
+  width: 100%;
+  margin-bottom: 16px;
+
+  background: white;
+  border: 1px solid #e8c28f;
+  border-radius: 12px;
+
+  overflow: hidden;
+}
+
+.research-dashboard .research-page-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 12px;
+
+  width: 100%;
+  padding: 20px 24px;
+
+  background: #f2d2a0;
+  color: #392e22;
+
+  border: none;
+  border-radius: 0;
+
+  font-size: 18px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.research-dashboard
+.research-page-toggle:hover:not(:disabled) {
+  background: #ebc58e;
+}
+
+.research-page-toggle span:last-child {
+  font-size: 14px;
+  font-weight: 500;
+  text-align: right;
+}
+
+.research-page-content {
+  padding: 24px;
+}
+
+
+/* =========================================
+   INDIVIDUAL INTERACTIONS
+   ========================================= */
+
+.research-interaction {
+  background: #fff7eb;
+  border: 1px solid #e8c28f;
+  border-radius: 12px;
+
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.research-interaction:last-child {
+  margin-bottom: 0;
+}
+
+.research-interaction-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+
+  gap: 12px;
+}
+
+.research-interaction h3 {
+  font-size: 22px;
+  margin: 0;
+}
+
+.research-timestamp {
+  font-size: 14px;
+  color: #806e58;
+  margin: 10px 0 20px;
+}
+
+.research-interaction h4 {
+  font-size: 16px;
+  color: #8a6740;
+  margin: 0 0 8px;
+}
+
+.research-interaction p {
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.research-interaction button {
+  margin-top: 20px;
+}
+
+
+/* =========================================
+   MST STATUS LABELS
+   ========================================= */
+
+.research-mst-status {
+  display: inline-block;
+
+  padding: 6px 12px;
+  border-radius: 20px;
+
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mst-yes {
+  background: #d8f2df;
+  color: #256438;
+}
+
+.mst-no {
+  background: #f8dddd;
+  color: #963737;
+}
+
+.mst-unknown {
+  background: #eaeaea;
+  color: #555555;
+}
+
+
+/* =========================================
+   FULL RESPONSE DETAILS POP-UP
+   ========================================= */
+
+.research-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+
+  background: rgba(0, 0, 0, 0.45);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+  overscroll-behavior: contain;
+}
+
+.research-detail.research-modal {
+  width: 100%;
+  max-width: 900px;
+
+  max-height: 85vh;
+  max-height: 85dvh;
+
+  margin: 0;
+  padding: 32px;
+
+  overflow-y: auto;
+  overscroll-behavior: contain;
+
+  background: #fff7eb;
+  color: #392e22;
+
+  border: 1px solid #e8c28f;
+  border-radius: 18px;
+
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+.research-modal-header {
+  position: sticky;
+  top: -32px;
+  z-index: 1;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+  margin-bottom: 20px;
+  padding: 16px 0;
+
+  background: #fff7eb;
+  border-bottom: 1px solid #e8c28f;
+}
+
+.research-modal-header h2 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.research-modal-header button {
+  flex-shrink: 0;
+}
+
+
+/* =========================================
+   RECORDED DATA FIELDS
+   ========================================= */
+
+.research-detail-field {
+  padding: 14px 0;
+  border-bottom: 1px solid #eee0cc;
+}
+
+.research-detail-field h3,
+.research-detail-field h4 {
+  margin: 0 0 8px;
+
+  font-size: 16px;
+  color: #8a6740;
+  text-transform: capitalize;
+}
+
+.research-detail-field p {
+  margin: 0;
+
+  font-size: 16px;
+  line-height: 1.6;
+
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.research-modal-close {
+  width: 100%;
+  margin-top: 24px;
+}
+
+
+/* =========================================
+   ERROR MESSAGES
+   ========================================= */
+
+.research-error {
+  color: #a12626;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 768px) {
+
+  .research-dashboard {
+    padding: 16px;
+  }
+
+  .research-header {
+    padding: 20px;
+  }
+
+  .research-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .research-tools {
+    align-items: stretch;
+  }
+
+  .research-tools input {
+    width: 100%;
+    min-width: 0;
+    flex-basis: 100%;
+  }
+
+  .research-tools select,
+  .research-tools button {
+    flex: 1;
+  }
+
+  .research-login {
+    padding: 24px;
+  }
+
+  .research-table th,
+  .research-table td {
+    padding: 12px;
+  }
+
+  .research-session-title {
+    font-size: 26px;
+  }
+
+  .research-pages-heading h2 {
+    font-size: 22px;
+  }
+
+  .research-page-content {
+    padding: 12px;
+  }
+
+  .research-interaction {
+    padding: 16px;
+  }
+
+  .research-dashboard .research-page-toggle {
+    padding: 16px;
+  }
+
+  .research-page-toggle span:last-child {
+    font-size: 12px;
+  }
+
+  .research-modal-overlay {
+    padding: 12px;
+  }
+
+  .research-detail.research-modal {
+    padding: 20px;
+    max-height: 90vh;
+    max-height: 90dvh;
+  }
+
+  .research-modal-header {
+    top: -20px;
+  }
+
+  .research-modal-header h2 {
+    font-size: 22px;
+  }
+
+}

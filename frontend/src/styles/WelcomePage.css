@@ -93,3 +93,41 @@
   box-shadow: -4px 5px 4px rgba(0, 0, 0, 0.25);
   white-space: nowrap;
 }
+
+/* NEW: Researcher Access button */
+
+.welcome-page .welcome-header {
+  position: relative;
+}
+
+.welcome-page .welcome-header .researcher-access {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 10px 16px;
+  background: #fff7eb;
+  color: #392e22;
+  border: 1px solid #c9a574;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.welcome-page .welcome-header .researcher-access:hover {
+  background: #f5e4cb;
+}
+
+.welcome-page .welcome-header .researcher-access:focus-visible {
+  outline: 2px solid #8a6740;
+  outline-offset: 3px;
+}
