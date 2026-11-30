@@ -7,14 +7,32 @@ import StoryPreviewPage from "./pages/StoryPreviewPage";
 import ReadingPage from "./pages/ReadingPage";
 import FinishedPage from "./pages/FinishedPage";
 
+// New researcher dashboard
+import ResearcherDashboard from "./pages/ResearcherDashboard";
+
 import "./App.css";
 
 function App() {
   const [screen, setScreen] = useState("welcome");
+
   const [selectedStory, setSelectedStory] = useState(null);
 
   if (screen === "welcome") {
-    return <WelcomePage onStart={() => setScreen("setup")} />;
+    return (
+      <WelcomePage
+        onStart={() => setScreen("setup")}
+        onResearcher={() => setScreen("researcher")}
+      />
+    );
+  }
+
+  // New researcher screen
+  if (screen === "researcher") {
+    return (
+      <ResearcherDashboard
+        onBack={() => setScreen("welcome")}
+      />
+    );
   }
 
   if (screen === "setup") {
