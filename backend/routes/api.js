@@ -10,6 +10,7 @@ import {
 import {
   listStories,
   fetchPage,
+  fetchSequence,
   generateStoryQuestions,
   addStoryWithAiQuestions
 } from "../controllers/storyController.js";
@@ -33,7 +34,10 @@ import {
 
 const router = express.Router();
 
-// Researcher Routes
+// ========================================
+// RESEARCHER ROUTES
+// ========================================
+
 router.post(
   "/researcher/login",
   researcherLogin
@@ -51,8 +55,20 @@ router.get(
   getResearcherData
 );
 
-// Story & Content Routes
-router.get("/stories", listStories);
+// ========================================
+// STORY AND CONTENT ROUTES
+// ========================================
+
+router.get(
+  "/stories",
+  listStories
+);
+
+// New reading sequence endpoint
+router.get(
+  "/stories/:storyId/sequence",
+  fetchSequence
+);
 
 router.get(
   "/stories/:storyId/pages/:pageNumber",
@@ -64,9 +80,15 @@ router.post(
   generateStoryQuestions
 );
 
-router.post("/stories/add", addStoryWithAiQuestions);
+router.post(
+  "/stories/add",
+  addStoryWithAiQuestions
+);
 
-// Reading & Analysis Routes
+// ========================================
+// READING AND ANALYSIS ROUTES
+// ========================================
+
 router.post(
   "/analyze-reading",
   upload.single("audioFile"),
@@ -79,8 +101,14 @@ router.get(
   getLogs
 );
 
-// Session Routes
-router.post("/sessions/login", loginSession);
+// ========================================
+// SESSION ROUTES
+// ========================================
+
+router.post(
+  "/sessions/login",
+  loginSession
+);
 
 router.put(
   "/sessions/:sessionId/progress",
