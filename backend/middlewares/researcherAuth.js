@@ -17,7 +17,7 @@ export function researcherLogin(req, res) {
 
   const secret = process.env.RESEARCHER_PASSWORD;
 
-  if (!secret || secret.length < 16) {
+  if (!secret || secret.length < 4) {
     return res.status(503).json({
       error: "Researcher access is not configured."
     });
