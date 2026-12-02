@@ -10,6 +10,18 @@ export async function getStories() {
   return data;
 }
 
+// Fetch the complete ordered reading sequence
+export async function getStorySequence(storyId) {
+  const { data, error } = await supabase
+    .from("story_pages")
+    .select("*")
+    .eq("story_id", storyId)
+    .order("page_number", { ascending: true });
+
+  if (error) throw error;
+  return data;
+}
+
 // Fetch a specific page for a story
 export async function getStoryPage(storyId, pageNumber) {
   const { data, error } = await supabase
@@ -20,34 +32,47 @@ export async function getStoryPage(storyId, pageNumber) {
     .single();
 
   if (error && error.code !== "PGRST116") throw error;
-  return data; // Returns null if page doesn't exist
+  return data;
 }
 
-// Create a new session for this login. Always inserts a fresh row so
-// repeat logins with the same session_code don't overwrite prior
-// progress/history (sessions.session_code is no longer unique).
-export async function createOrGetSession(sessionCode, participationId) {
-  const { data: newSession, error: insertError } = await supabase
-    .from("sessions")
-    .insert([{ session_code: sessionCode, participation_id: participationId }])
-    .select()
-    .single();
+// Create a new session for every login
+export async function createOrGetSession(
+  sessionCode,
+  participationId
+) {
+  const { data: newSession, error: insertError } =
+    await supabase
+      .from("sessions")
+      .insert([
+        {
+          session_code: sessionCode,
+          participation_id: participationId
+        }
+      ])
+      .select()
+      .single();
 
   if (insertError) throw insertError;
   return newSession;
 }
 
-// Update the current page of a session
-export async function updateSessionProgress(sessionId, pageNumber) {
+// Update session progress
+export async function updateSessionProgress(
+  sessionId,
+  pageNumber
+) {
   const { error } = await supabase
     .from("sessions")
-    .update({ current_page_number: pageNumber, updated_at: new Date() })
+    .update({
+      current_page_number: pageNumber,
+      updated_at: new Date()
+    })
     .eq("id", sessionId);
 
   if (error) throw error;
 }
 
-// Fetch the latest summary for a specific session
+// Fetch the latest conversation summary
 export async function getLatestSummary(sessionId) {
   const { data, error } = await supabase
     .from("session_logs")
@@ -62,32 +87,47 @@ export async function getLatestSummary(sessionId) {
     return "Just started reading chapter 1.";
   }
 
-  return data ? data.conversation_summary : "Just started reading chapter 1.";
+  return data
+    ? data.conversation_summary
+    : "Just started reading chapter 1.";
 }
 
-// Save the reading log with relational IDs, questions, emotion match, MST, and follow-ups
-export async function saveSessionLog(graphResult, sessionId, pageId) {
-  // Denormalize participation_id from the session so every log row / CSV
-  // export carries it without a join.
-  const { data: session, error: sessionError } = await supabase
-    .from("sessions")
-    .select("participation_id")
-    .eq("id", sessionId)
-    .single();
+// Save reading data for researchers
+export async function saveSessionLog(
+  graphResult,
+  sessionId,
+  pageId
+) {
+  const { data: session, error: sessionError } =
+    await supabase
+      .from("sessions")
+      .select("participation_id")
+      .eq("id", sessionId)
+      .single();
 
   if (sessionError) throw sessionError;
 
-  // Format rich structured analysis so that even if dedicated columns are pending migration,
-  // all details (question, emotion match, MST status, follow-up) are permanently logged.
   const structuredAnalysis = [
     `[Question]: ${graphResult.questionText || "N/A"}`,
+
     `[Emotion Match]: ${graphResult.emotionMatch || "N/A"}`,
+
     `[MST Detected]: ${graphResult.mstDetected ? "YES" : "NO"}`,
+
     `[Detected Emotion]: ${graphResult.detectedEmotion || "none"}`,
-    graphResult.missingNuance ? `[Missing Nuance]: ${graphResult.missingNuance}` : null,
-    graphResult.followUpQuestion ? `[Follow-Up Question]: ${graphResult.followUpQuestion}` : null,
-    `[Analysis]: ${graphResult.mstAnalysis || "N/A"}`,
-  ].filter(Boolean).join("\n");
+
+    graphResult.missingNuance
+      ? `[Missing Nuance]: ${graphResult.missingNuance}`
+      : null,
+
+    graphResult.followUpQuestion
+      ? `[Follow-Up Question]: ${graphResult.followUpQuestion}`
+      : null,
+
+    `[Analysis]: ${graphResult.mstAnalysis || "N/A"}`
+  ]
+    .filter(Boolean)
+    .join("\n");
 
   const fullPayload = {
     session_id: sessionId,
@@ -101,7 +141,8 @@ export async function saveSessionLog(graphResult, sessionId, pageId) {
     conversation_summary: graphResult.conversationSummary,
     question_text: graphResult.questionText,
     emotion_match: graphResult.emotionMatch,
-    follow_up_question: graphResult.followUpQuestion || null,
+    follow_up_question:
+      graphResult.followUpQuestion || null
   };
 
   const { data, error } = await supabase
@@ -109,9 +150,11 @@ export async function saveSessionLog(graphResult, sessionId, pageId) {
     .insert([fullPayload]);
 
   if (error) {
-    // If dedicated columns (question_text, emotion_match, follow_up_question) do not exist yet in Supabase schema
     if (error.code === "PGRST204") {
-      console.warn("Notice: Dedicated columns not found in session_logs (PGRST204). Falling back to base columns with structured mst_analysis.");
+      console.warn(
+        "Dedicated columns not found. Falling back to base columns."
+      );
+
       const basePayload = {
         session_id: sessionId,
         page_id: pageId,
@@ -121,17 +164,25 @@ export async function saveSessionLog(graphResult, sessionId, pageId) {
         mst_detected: graphResult.mstDetected,
         mst_analysis: structuredAnalysis,
         child_response: graphResult.response,
-        conversation_summary: graphResult.conversationSummary,
+        conversation_summary: graphResult.conversationSummary
       };
 
-      const { data: fallbackData, error: fallbackError } = await supabase
+      const {
+        data: fallbackData,
+        error: fallbackError
+      } = await supabase
         .from("session_logs")
         .insert([basePayload]);
 
       if (fallbackError) {
-        console.error("Error saving fallback to Supabase:", fallbackError);
+        console.error(
+          "Error saving fallback to Supabase:",
+          fallbackError
+        );
+
         throw fallbackError;
       }
+
       return fallbackData;
     }
 
@@ -142,10 +193,17 @@ export async function saveSessionLog(graphResult, sessionId, pageId) {
   return data;
 }
 
-export async function updateSessionStory(sessionId, storyId) {
+// Link selected story to the current session
+export async function updateSessionStory(
+  sessionId,
+  storyId
+) {
   const { error } = await supabase
     .from("sessions")
-    .update({ story_id: storyId, updated_at: new Date() })
+    .update({
+      story_id: storyId,
+      updated_at: new Date()
+    })
     .eq("id", sessionId);
 
   if (error) throw error;
