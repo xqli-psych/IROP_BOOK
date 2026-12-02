@@ -1,8 +1,54 @@
+:root {
+  font-family: "Nunito", "Trebuchet MS", Arial, sans-serif;
+  color: #38264a;
+  background: #fff8ec;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --color-ink: #38264a;
+  --color-muted: #645875;
+  --color-cream: #fff8ec;
+  --color-paper: #fffdf8;
+  --color-peach: #ffe0aa;
+  --color-mint: #a9e8b4;
+  --color-mint-dark: #4eaa69;
+  --color-lavender: #d7c7f5;
+  --color-coral: #ffb6a4;
+  --color-border: #e8c99a;
+  --shadow-soft: 0 12px 30px rgba(79, 53, 89, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: "Nunito", "Trebuchet MS", Arial, sans-serif;
+  color: var(--color-ink);
+  background:
+    radial-gradient(ellipse at 10% 12%, rgba(255, 224, 170, 0.5), transparent 34%),
+    radial-gradient(ellipse at 92% 84%, rgba(215, 199, 245, 0.42), transparent 32%),
+    var(--color-cream);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
 .app {
-  width: 100vw;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
   height: 100vh;
-  background: #fff7eb;
+  height: 100dvh;
   overflow: hidden;
+  background: transparent;
 }
 
 .avatar-media {
@@ -10,4 +56,35 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #7354a5;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

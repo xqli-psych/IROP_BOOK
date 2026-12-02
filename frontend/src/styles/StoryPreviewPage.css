@@ -134,12 +134,32 @@
 
 @media (max-width: 900px) {
   .story-preview-page {
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr 1fr;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .preview-left {
+    flex: 0 0 auto;
+    min-height: 48vh;
+  }
+
+  .preview-right {
+    flex: 0 0 auto;
+    height: auto;
+    justify-content: flex-start;
   }
 
   .preview-cover {
     max-width: 360px;
+    flex: 0 0 auto;
+    width: min(60vw, 320px);
+    height: min(42vh, 360px);
+  }
+
+  .preview-info {
+    overflow: visible;
   }
 
   .preview-bottom {
@@ -149,5 +169,96 @@
 
   .begin-reading-btn {
     justify-content: center;
+  }
+}
+
+.story-preview-page {
+  color: var(--color-ink);
+  background: var(--color-cream);
+}
+
+.preview-left {
+  background:
+    radial-gradient(ellipse at 18% 82%, rgba(255, 182, 164, 0.3), transparent 40%),
+    var(--color-cream);
+}
+
+.preview-right {
+  background: linear-gradient(145deg, #ffe0aa, #f8d7bd 65%, #e8dcfb);
+}
+
+.back-btn,
+.begin-reading-btn {
+  min-height: 52px;
+  border-radius: 16px;
+  font-weight: 800;
+  transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
+}
+
+.back-btn {
+  background: #e8dcfb;
+  color: var(--color-ink);
+}
+
+.back-btn:hover,
+.begin-reading-btn:hover {
+  transform: translateY(-3px);
+  filter: saturate(1.08);
+  box-shadow: 0 8px 14px rgba(79, 53, 89, 0.16);
+}
+
+.preview-cover {
+  border: 6px solid var(--color-paper);
+  border-radius: 18px;
+  box-shadow: 0 12px 28px rgba(56, 38, 74, 0.2);
+}
+
+.preview-time {
+  color: var(--color-muted);
+  font-weight: 800;
+}
+
+.preview-info {
+  border: 2px solid rgba(232, 201, 154, 0.8);
+  background: var(--color-paper);
+  box-shadow: var(--shadow-soft);
+}
+
+.preview-info h1,
+.preview-info h2 {
+  color: var(--color-ink);
+  font-weight: 900;
+}
+
+.preview-info p,
+.preview-note {
+  color: var(--color-muted);
+  font-weight: 700;
+}
+
+.begin-reading-btn {
+  background: var(--color-mint);
+  color: #183c27;
+  box-shadow: 0 5px 0 var(--color-mint-dark);
+}
+
+@media (max-width: 600px) {
+  .preview-left {
+    min-height: 0;
+    padding: 18px;
+  }
+
+  .preview-cover {
+    width: min(58vw, 250px);
+    height: min(36vh, 280px);
+    margin-top: 16px;
+  }
+
+  .preview-right {
+    padding: 20px;
+  }
+
+  .preview-info {
+    border-radius: 20px;
   }
 }

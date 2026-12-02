@@ -103,3 +103,117 @@
   font-size: 24px;
   line-height: 1.4;
 }
+
+.finished-page {
+  color: var(--color-ink);
+  background:
+    radial-gradient(ellipse at 12% 90%, rgba(255, 182, 164, 0.3), transparent 34%),
+    var(--color-cream);
+}
+
+.finished-header {
+  background: linear-gradient(120deg, #ffe0aa, #f8d7bd 55%, #e8dcfb);
+  box-shadow: 0 6px 18px rgba(79, 53, 89, 0.09);
+}
+
+.finished-header h1 {
+  font-size: clamp(32px, 5vw, 52px);
+}
+
+.finished-header p {
+  color: var(--color-muted);
+  font-size: clamp(18px, 2.4vw, 25px);
+  font-weight: 800;
+}
+
+.finished-save-note {
+  padding: 10px 16px;
+  border: 2px solid #b8e3c2;
+  border-radius: 999px;
+  background: #f3fff5;
+  color: #285d38;
+  font-weight: 800;
+}
+
+.finished-message {
+  border: 3px solid var(--color-border);
+  border-radius: 24px;
+  background: var(--color-paper);
+  box-shadow: var(--shadow-soft);
+}
+
+.finished-message p {
+  color: var(--color-ink);
+  font-size: clamp(18px, 2.5vw, 25px);
+  font-weight: 700;
+}
+
+.finished-return-btn {
+  width: auto;
+  min-height: 54px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--color-mint);
+  color: #183c27;
+  font-size: 18px;
+  font-weight: 900;
+  box-shadow: 0 5px 0 var(--color-mint-dark);
+  transition: transform 160ms ease, filter 160ms ease;
+}
+
+.finished-return-btn:hover {
+  transform: translateY(-3px);
+  filter: saturate(1.08);
+}
+
+@media (max-width: 700px) {
+  .finished-page {
+    height: auto;
+    overflow-y: auto;
+  }
+
+  .finished-header {
+    padding: 24px 18px 20px;
+  }
+
+  .finished-body {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px 22px;
+  }
+
+  .finished-save-note,
+  .finished-avatar,
+  .finished-return-btn,
+  .finished-message {
+    position: static;
+    transform: none;
+  }
+
+  .finished-save-note {
+    align-self: flex-start;
+    margin: 0;
+    font-size: 14px;
+  }
+
+  .finished-avatar {
+    height: min(38vh, 300px);
+    max-width: 70%;
+  }
+
+  .finished-return-btn {
+    order: 1;
+    justify-content: center;
+    max-width: 100%;
+    padding: 12px 18px;
+  }
+
+  .finished-message {
+    width: 100%;
+    min-height: 0;
+    padding: 18px;
+  }
+}

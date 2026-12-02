@@ -943,3 +943,369 @@
 .mst-quote-listen-btn:hover {
   background: #fae4cc;
 }
+
+/* Brighter storybook accents and comfortable touch targets. */
+.top-bar {
+  min-height: 84px;
+  background: linear-gradient(110deg, #ffe0aa, #f8d7bd 58%, #e8dcfb);
+  border-bottom: 2px solid #e8c99a;
+  box-shadow: 0 5px 16px rgba(79, 53, 89, 0.1);
+}
+
+.pause-btn,
+.continue-btn,
+.comment-proceed-btn,
+.mst-back-btn,
+.mst-skip-btn,
+.mst-continue-btn,
+.mst-send-btn,
+.finished-reading-btn {
+  min-height: 48px;
+  transition: transform 160ms ease, filter 160ms ease, box-shadow 160ms ease;
+}
+
+.pause-btn {
+  background: #ffe1e8;
+  border-color: #efb4c6;
+  color: #5c3041;
+  font-size: 16px;
+}
+
+.pause-btn:hover,
+.comment-proceed-btn:hover,
+.mst-back-btn:hover,
+.mst-skip-btn:hover,
+.mst-continue-btn:hover,
+.mst-send-btn:hover,
+.finished-reading-btn:hover {
+  transform: translateY(-2px);
+  filter: saturate(1.08);
+}
+
+.top-center h1 {
+  color: var(--color-ink);
+  font-size: clamp(20px, 2.4vw, 28px);
+}
+
+.progress-row {
+  color: var(--color-muted);
+  font-size: 15px;
+}
+
+.progress-track {
+  background: var(--color-paper);
+  border-color: #d7c7f5;
+}
+
+.progress-fill {
+  background: linear-gradient(90deg, #8b75d1, #55bb81);
+}
+
+.continue-btn,
+.comment-proceed-btn,
+.mst-continue-btn {
+  background: var(--color-mint);
+  border-color: var(--color-mint-dark);
+  color: #183c27;
+  box-shadow: 0 4px 0 var(--color-mint-dark);
+}
+
+.reading-layout {
+  background: #fff9ef;
+}
+
+.story-book {
+  background:
+    radial-gradient(ellipse at 18% 20%, rgba(255, 224, 170, 0.3), transparent 36%),
+    #fff9ef;
+}
+
+.story-book img {
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(56, 38, 74, 0.16);
+}
+
+.comment-bubble,
+.mst-question-panel,
+.mst-answer-panel,
+.mst-reaction-panel {
+  border: 2px solid #d7c7f5;
+  border-radius: 24px;
+  background: var(--color-paper);
+  box-shadow: 0 10px 24px rgba(79, 53, 89, 0.13);
+}
+
+.comment-text,
+.mst-reaction-panel p {
+  color: var(--color-ink);
+  font-size: clamp(17px, 1.7vw, 20px);
+}
+
+.comment-author-badge,
+.mst-reaction-badge {
+  color: #7354a5;
+}
+
+.mst-question {
+  color: #49356d;
+  font-size: clamp(22px, 2.2vw, 28px);
+}
+
+.mst-question-badge {
+  background: #eee7fb;
+  border-color: #d7c7f5;
+  color: #513d7c;
+  font-size: 14px;
+  padding: 6px 14px;
+}
+
+.mst-back-btn,
+.mst-skip-btn {
+  min-height: 48px;
+  padding: 10px 20px;
+  font-size: 16px;
+}
+
+.mst-skip-btn {
+  background: #ffe8c7;
+  border-color: #edc98d;
+  color: #64420f;
+}
+
+.mst-answer-label {
+  color: var(--color-ink);
+  font-size: 17px;
+}
+
+.mst-answer-row input {
+  min-height: 54px;
+  border-color: #d7c7f5;
+  background: #fbf9ff;
+  font-size: 17px;
+}
+
+.mst-answer-row input:focus {
+  border-color: #8468b2;
+  box-shadow: 0 0 0 4px rgba(132, 104, 178, 0.16);
+}
+
+.mst-mic-btn {
+  width: 54px;
+  height: 54px;
+  background: #e8dcfb;
+  color: #49356d;
+}
+
+.mst-send-btn {
+  min-height: 54px;
+  background: #7354a5;
+  font-size: 16px;
+}
+
+.finished-reading-btn {
+  background: var(--color-mint);
+  border-color: var(--color-mint-dark);
+  color: #183c27;
+  box-shadow: 0 5px 0 var(--color-mint-dark);
+}
+
+.transcript-drawer {
+  background: #f0eafa;
+  border-left-color: #d7c7f5;
+}
+
+.transcript-tab {
+  min-height: 56px;
+  color: #49356d;
+}
+
+.paused-overlay {
+  background: rgba(255, 249, 239, 0.86);
+}
+
+.paused-label {
+  color: var(--color-ink);
+}
+
+.paused-save-btn,
+.paused-resume-btn {
+  min-height: 54px;
+  background: var(--color-paper);
+  border-color: #d7c7f5;
+  color: var(--color-ink);
+  font-size: 17px;
+}
+
+.paused-resume-btn {
+  background: var(--color-mint);
+  border-color: var(--color-mint-dark);
+  color: #183c27;
+}
+
+@media (max-width: 760px) {
+  .top-bar {
+    height: 100px;
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .pause-btn {
+    gap: 4px;
+    padding: 7px 10px;
+    font-size: 12px;
+  }
+
+  .pause-btn svg {
+    width: 16px;
+  }
+
+  .top-center {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .top-center h1 {
+    overflow: hidden;
+    max-width: 44vw;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 18px;
+  }
+
+  .progress-row {
+    flex-wrap: wrap;
+    gap: 4px 7px;
+    margin-top: 2px;
+    font-size: 11px;
+  }
+
+  .progress-track {
+    width: clamp(72px, 20vw, 150px);
+    height: 12px;
+  }
+
+  .continue-btn-spacer {
+    width: 38px;
+  }
+
+  .reading-layout {
+    height: calc(100% - 100px);
+  }
+
+  .story-book {
+    padding: 12px 8px 150px;
+    gap: 4px;
+  }
+
+  .story-book img {
+    max-width: 49%;
+    border-radius: 8px;
+  }
+
+  .avatar-comment,
+  .mst-bottom-row {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    gap: 8px;
+  }
+
+  .avatar-frame {
+    width: 64px;
+    height: 82px;
+  }
+
+  .comment-bubble,
+  .mst-answer-panel,
+  .mst-reaction-panel {
+    min-height: 90px;
+    padding: 12px;
+    border-radius: 18px;
+  }
+
+  .comment-text,
+  .mst-reaction-panel p {
+    font-size: 15px;
+  }
+
+  .mst-question-wrapper {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    gap: 8px;
+  }
+
+  .mst-question-panel {
+    padding: 14px 16px;
+    border-radius: 18px;
+  }
+
+  .mst-question {
+    font-size: 19px;
+  }
+
+  .mst-question-actions {
+    gap: 8px;
+  }
+
+  .mst-back-btn,
+  .mst-skip-btn,
+  .mst-continue-btn {
+    min-height: 44px;
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
+  .mst-answer-label {
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+
+  .mst-answer-row {
+    gap: 6px;
+  }
+
+  .mst-answer-row input {
+    min-height: 46px;
+    padding: 0 12px;
+    font-size: 15px;
+  }
+
+  .mst-mic-btn {
+    width: 46px;
+    height: 46px;
+  }
+
+  .mst-send-btn {
+    min-height: 46px;
+    height: 46px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+
+  .paused-actions {
+    flex-direction: column;
+    gap: 12px;
+    width: min(360px, calc(100% - 32px));
+  }
+
+  .paused-actions button {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 420px) {
+  .progress-row > span:first-child {
+    display: none;
+  }
+
+  .comment-listen-btn {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+
+  .mst-bottom-row .avatar-frame {
+    width: 48px;
+    height: 68px;
+  }
+}
