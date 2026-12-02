@@ -6,15 +6,13 @@ import StorySelectionPage from "./pages/StorySelectionPage";
 import StoryPreviewPage from "./pages/StoryPreviewPage";
 import ReadingPage from "./pages/ReadingPage";
 import FinishedPage from "./pages/FinishedPage";
-
-// New researcher dashboard
 import ResearcherDashboard from "./pages/ResearcherDashboard";
+import InstructionPage from "./pages/InstructionPage";
 
 import "./App.css";
 
 function App() {
   const [screen, setScreen] = useState("welcome");
-
   const [selectedStory, setSelectedStory] = useState(null);
 
   if (screen === "welcome") {
@@ -26,7 +24,6 @@ function App() {
     );
   }
 
-  // New researcher screen
   if (screen === "researcher") {
     return (
       <ResearcherDashboard
@@ -60,7 +57,16 @@ function App() {
       <StoryPreviewPage
         story={selectedStory}
         onBack={() => setScreen("selection")}
-        onBegin={() => setScreen("reading")}
+        onBegin={() => setScreen("instructions")}
+      />
+    );
+  }
+
+  if (screen === "instructions") {
+    return (
+      <InstructionPage
+        onBack={() => setScreen("preview")}
+        onStart={() => setScreen("reading")}
       />
     );
   }
