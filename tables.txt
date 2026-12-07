@@ -33,7 +33,7 @@ VALUES (
   '/images/alligator-page-1.png', 
   '/images/alligator-page-2.png', 
   'There used to be an alligator under my bed.', 
-  'Why is he carrying that big heavy wooden board into his bedroom?', 
+  'Ooh, he has a super cool robot and a spaceship!', 
   'Tell Alice what is happening here with the boy and his bed.', 
   'He probably feels scared and worried that the alligator will get him!',
   'How do you think the boy feels about having an alligator under his bed?'
@@ -47,7 +47,7 @@ VALUES (
   '/images/alligator-page-3.png', 
   '/images/alligator-page-4.png', 
   'When it was time to go to sleep, I had to be very careful because I knew he was there.', 
-  'Whoa! He used the board like a bridge so his feet wouldn''t touch the floor!', 
+  'Whoa, I want to play with that red race car!', 
   'Tell Alice what the boy is doing with the wooden board.', 
   'Because he is afraid the alligator might bite his toes if he steps on the floor!',
   'Why do you think the boy feels he has to be very careful?'
@@ -61,7 +61,7 @@ VALUES (
   '/images/alligator-page-5.png', 
   '/images/alligator-page-6.png', 
   'But whenever I looked, he hid... or something. So I''d call Mom and Dad.', 
-  'That sneaky alligator hid right when he looked! No wonder he is yelling for his parents!', 
+  'Ooh, it looks really dark in his room at night!', 
   'Tell Alice what happens when the boy looks under the bed.', 
   'He feels nervous and wants his parents to come protect him.',
   'How do you think the boy feels when he looks under the bed and can''t see the alligator?'
@@ -75,7 +75,7 @@ VALUES (
   '/images/alligator-page-7.png', 
   '/images/alligator-page-8.png', 
   'But they never saw it. It was up to me. I just had to do something about that alligator.', 
-  'Mom and Dad didn''t see anything! Now the boy has to climb out of bed all by himself!', 
+  'His green blanket looks super cozy and soft!', 
   'Tell Alice what happens when Mom and Dad check under the bed.', 
   'They think he is just imagining things and that there is no alligator.',
   'What do you think Mom and Dad are thinking when they look under the bed?'
@@ -89,7 +89,7 @@ VALUES (
   '/images/alligator-page-9.png', 
   '/images/alligator-page-10.png', 
   'So I went to the kitchen to get some alligator bait.', 
-  'Ooh, he is getting all kinds of yummy food from the fridge!', 
+  'I like his red pajamas with the little feet on them!', 
   'Tell Alice about what the boy is doing in the kitchen.', 
   'He wants to trick the hungry alligator into coming out from under his bed.',
   'What do you think the boy is hoping the alligator will do with the bait?'
@@ -103,7 +103,7 @@ VALUES (
   '/images/alligator-page-11.png', 
   '/images/alligator-page-12.png', 
   'I put a peanut butter sandwich, some fruit, and the last piece of pie in the garage.', 
-  'He is setting up a whole trail of treats all the way into the garage!', 
+  'Whoa, it is really dark outside that big garage window!', 
   'Tell Alice what the boy is setting up down the hall and in the garage.', 
   'Because he wants to lure the alligator all the way out of the house!',
   'Why do you think the boy wants to lure the alligator all the way out to the garage?'
@@ -117,7 +117,7 @@ VALUES (
   '/images/alligator-page-13.png', 
   '/images/alligator-page-14.png', 
   'I put cookies down the hall. I left fresh vegetables on the stairs.', 
-  'Hehehe! He is making a whole trail of snacks down the stairs!', 
+  'Ooh, that glowing lamp lights up the whole hallway!', 
   'Tell Alice about the trail of snacks down the stairs.', 
   'He thinks the alligator will follow the snacks step by step down the stairs.',
   'What does the boy think the alligator will do when it sees the trail of food?'
@@ -131,7 +131,7 @@ VALUES (
   '/images/alligator-page-15.png', 
   '/images/alligator-page-16.png', 
   'I put a soda and some candy next to my bed. Then I watched and waited. Sure enough, out he came to get something to eat.', 
-  'Whoa, it worked! The alligator is coming right out for the candy and soda!', 
+  'Ooh, I love candy and soda!', 
   'Tell Alice what happens when the alligator crawls out from under the bed.', 
   'He probably feels a little nervous, but also excited that his smart plan is working!',
   'How do you think the boy feels as he watches the alligator crawl out?'
@@ -145,7 +145,7 @@ VALUES (
   '/images/alligator-page-17.png', 
   '/images/alligator-page-18.png', 
   'Then I hid in the hall closet. I followed him down the stairs.', 
-  'Hehehe, look at the boy peeking out from the closet door!', 
+  'Whoa, look at how bumpy and green that alligator is!', 
   'Tell Alice what the boy does when the alligator passes by the closet.', 
   'Because he didn''t want the alligator to see him and get scared away or chase him.',
   'Why do you think the boy wanted to hide in the hall closet?'
@@ -159,7 +159,7 @@ VALUES (
   '/images/alligator-page-19.png', 
   '/images/alligator-page-20.png', 
   'I followed him down the hall.', 
-  'Look at the alligator''s happy face while he munches those cookies!', 
+  'Whoa, that alligator has such a long, spiky tail!', 
   'Tell Alice what is happening while the alligator is eating the cookies.', 
   'The alligator feels super happy and hungry, and has no idea he is walking into a trap!',
   'How is the alligator feeling right now as he eats the trail of cookies?'
@@ -173,7 +173,7 @@ VALUES (
   '/images/alligator-page-21.png', 
   '/images/alligator-page-22.png', 
   'When he crawled into the garage,', 
-  'Ooh! The alligator is crawling right into the garage! Look at the boy hiding behind the door!', 
+  'Ooh, those fluffy towels look like a big rainbow pile!', 
   'Tell Alice about what the boy is doing behind the garage door.', 
   'He is waiting for the alligator''s tail to go all the way inside so he can shut the door!',
   'What is the boy hoping for as he hides behind the garage door?'
@@ -187,7 +187,7 @@ VALUES (
   '/images/alligator-page-23.png', 
   '/images/alligator-page-24.png', 
   'I slammed the door and locked it. Then I went to bed. There wasn''t even any mess to clean up.', 
-  'Yay! Look at him throwing his hands up in the air! He did it!', 
+  'Ooh, he stayed up way past his bedtime!', 
   'Tell Alice what the boy does after the alligator enters the garage.', 
   'He feels super proud, relieved, and happy that his room is finally safe!',
   'How does the boy feel right after locking the alligator in the garage?'
@@ -201,7 +201,7 @@ VALUES (
   '/images/alligator-page-25.png', 
   '/images/alligator-page-26.png', 
   'Now that there is an alligator in the garage, I wonder if my dad will have any trouble getting in his car tomorrow morning.', 
-  'Uh-oh! He doesn''t need his wooden board anymore, but now the alligator is by Dad''s car!', 
+  'Haha, that little clown clock on his dresser is so silly!', 
   'Tell Alice about what might happen tomorrow morning in the garage.', 
   'He is worried that his dad will be surprised or scared by the alligator in the garage!',
   'What is the boy worried might happen to his dad in the morning?'
@@ -215,7 +215,7 @@ VALUES (
   '/images/alligator-page-27.png', 
   '/images/alligator-page-27.png', 
   'I''ll just leave him a note. "DEAR DAD, THERE IS AN ALLIGATOR IN THE GARAGE. IF YOU NEED HELP WAKE ME UP. WARNING BE CAREFUL."', 
-  'Hehehe! Look at the funny picture and warning note he taped to the door for his dad!', 
+  'Ooh, he used all his crayons and tape to make a big art project!', 
   'Tell Alice about the note the boy left on the garage door.', 
   'Because he loves his dad, wants to warn him to be careful, and feels brave enough to help!',
   'Why do you think the boy wanted to leave a note offering to help his dad?'

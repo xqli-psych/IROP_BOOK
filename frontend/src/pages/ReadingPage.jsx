@@ -523,7 +523,7 @@ function ReadingPage({
               pageData.right_image_url
             }
 
-            faded={stage === "prompt"}
+            faded={false}
 
           />
 

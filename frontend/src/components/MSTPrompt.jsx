@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Mic, Square, ArrowLeft, Send, AlertCircle, X, Volume2 } from "lucide-react";
+import { Mic, Square, ArrowLeft, Send, AlertCircle, X } from "lucide-react";
 import { useAudioRecorder } from "../hooks/useAudioRecorder";
 import { apiClient } from "../utils/apiClient";
 import { useSession } from "../hooks/useSession";
@@ -60,7 +60,6 @@ function MSTPrompt({
     formData.append("storyPageText", storyPageText);
     formData.append("questionText", isAnsweringFollowUp ? followUpQuestion : (prompt || ""));
     formData.append("expectedEmotion", reaction || "");
-    formData.append("visualSceneContext", avatarComment || "");
     formData.append("isFollowUp", isAnsweringFollowUp ? "true" : "false");
 
     if (audioBlob) {
@@ -108,8 +107,6 @@ function MSTPrompt({
     }
   };
 
-  // Determine active prompt or question to display in the top banner
-  const displayedPrompt = isAnsweringFollowUp ? followUpQuestion : prompt;
   const showInput = !submitted;
 
   return (
@@ -132,14 +129,16 @@ function MSTPrompt({
       )}
 
       <div className="mst-question-wrapper">
-        <div className="mst-question-panel">
-          <div className="mst-badge-row">
-            <span className={`mst-question-badge ${isAnsweringFollowUp ? "mst-question-badge-followup" : ""}`}>
-              {isAnsweringFollowUp ? "Question from Alice" : "Prompt for you"}
-            </span>
+        {!followUpQuestion && (
+          <div className="mst-question-panel">
+            <div className="mst-badge-row">
+              <span className="mst-question-badge">
+                Prompt for you
+              </span>
+            </div>
+            <p className="mst-question">{prompt}</p>
           </div>
-          <p className="mst-question">{displayedPrompt}</p>
-        </div>
+        )}
 
         <div className="mst-question-actions">
           {submitted || followUpQuestion ? (
@@ -171,28 +170,6 @@ function MSTPrompt({
 
         {showInput ? (
           <div className="mst-answer-panel">
-            {/* Alice's Visual Comment (or reaction quote) shown cleanly above input */}
-            {!isAnsweringFollowUp && avatarComment && (
-              <div className="mst-avatar-quote-bubble">
-                <div className="mst-quote-header">
-                  <span className="mst-quote-author">Alice says:</span>
-                  {hasCommentAudio && onReplayComment && (
-                    <button
-                      type="button"
-                      className="mst-quote-listen-btn"
-                      onClick={onReplayComment}
-                      title="Listen to Alice speak"
-                      aria-label="Listen to Alice speak"
-                    >
-                      <Volume2 size={13} />
-                      <span>Listen</span>
-                    </button>
-                  )}
-                </div>
-                <p className="mst-quote-text">{avatarComment}</p>
-              </div>
-            )}
-
             {isAnsweringFollowUp && aiReaction && (
               <div className="mst-avatar-quote-bubble">
                 <span className="mst-quote-author">Alice says:</span>

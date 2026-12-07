@@ -173,14 +173,15 @@ Character's actual feelings/thoughts: "${state.expectedEmotion || ""}"
 
 ### Instructions:
 - Respond like a real 5-year-old kid!
+- PERSPECTIVE RULE: YOU are Alice listening to the story—NOT the boy in the book! ALWAYS refer to the boy in third person ("he", "him", "his", "the boy"). NEVER say "I", "me", or "my" for what happens in the story (e.g., never say "under my bed" or "I was scared").
 - React with childlike empathy, agreement, or curiosity about what they said about the character.
 - Keep it to 1 or 2 tiny sentences (under 18 words total).
 - Connect to a story or visual detail if appropriate.
 - Start with ONE bracketed vocal tag: [excited], [giggling], [curious], [whisper], or [dramatic gasp].
 - Examples:
-  - "[excited] Yeah! That alligator looks super sneaky under the bed!"
-  - "[whisper] Ooh, I think so too! He has to be so careful of his toes!"
-  - "[giggling] Hehehe! Look at his proud smile! He tricked him so well!"`;
+  - "[excited] Yeah! That alligator looks super sneaky under his bed!"
+  - "[whisper] Ooh, yeah! He has to be so careful of his toes!"
+  - "[giggling] Hehehe! He tricked that alligator so well!"`;
 
     const result = await llm.invoke([
       new SystemMessage(followUpReactionPrompt),
@@ -200,6 +201,7 @@ Character's actual feelings/thoughts: "${state.expectedEmotion || ""}"
 The reader correctly identified the character's feelings or thoughts!
 
 ### STRICT COHERENCE & NATURAL SPEECH RULES:
+- PERSPECTIVE RULE: Even though the story text uses "I" and "my", YOU are Alice listening to the story—NOT the boy in the book! ALWAYS refer to the boy in third person ("he", "him", "his", "the boy"). NEVER speak as if you are the boy (NEVER say "I", "me", or "my" for what happens in the story, e.g., never say "under my bed").
 - React with warmth, empathy, or excitement to the feeling they noticed.
 - Speak in ONE natural, coherent child thought (1 short sentence, 6 to 14 words).
 - All parts of your sentence must logically belong together! Never mash two unrelated phrases together (e.g. NEVER say "Look at his face! Look at that board!").
@@ -213,7 +215,6 @@ The reader correctly identified the character's feelings or thoughts!
   - "[giggling] Hehehe! He looks so proud that his sneaky plan worked!"`;
 
     const correctTextPrompt = `Story page: "${state.storyPageText || ""}"
-Visual clues: "${state.visualSceneContext || ""}"
 Reader said: "${state.transcript || ""}"`;
 
     const result = await llm.invoke([
@@ -228,65 +229,63 @@ Reader said: "${state.transcript || ""}"`;
     };
   }
 
+  // The follow-up question is PERMANENT and SAVED for this page, ensuring 100% consistency
+  const permanentFollowUp = state.permanentFollowUpQuestion ||
+    "How do you think the boy feels about what is happening?";
+
   // When emotionMatch is INCORRECT, PARTIAL, or NONE (no MST):
-  // Generate Alice's 5-year-old redirect reaction, paired with the PERMANENT, saved follow-up question for this page.
+  // Generate Alice's 5-year-old redirect reaction that bridges naturally into permanentFollowUp.
   let redirectRules = "";
   if (state.emotionMatch === "INCORRECT") {
     redirectRules = `The reader named the WRONG emotion ("${state.detectedEmotion || "that feeling"}"), but the character actually feels: "${state.expectedEmotion || "scared/worried"}".
 - DO NOT agree with the reader's incorrect emotion!
-- Give a short, gentle redirect in 1 cohesive 5-year-old sentence (5 to 10 words).
-- State what you think he feels (connected with 'because' or 'he looks').
-- All parts of your sentence must logically belong together! Never mash unrelated phrases together.
-- DO NOT end with a question mark (the follow-up question is already appended immediately after).
+- Give a short, gentle redirect in 1 cohesive 5-year-old sentence (5 to 10 words) that leads naturally into the follow-up question.
+- DO NOT end with a question mark (the follow-up question is appended immediately after).
 - Start with ONE bracketed tag: [curious], [whisper].
 - Examples:
-  - "[curious] Are you sure, because he looks really worried to me!"
-  - "[whisper] Hmm, he doesn't look happy, he looks super scared of that alligator!"`;
+  - "[curious] Are you sure, because he looks worried to me!"
+  - "[whisper] Hmm, I don't think he looks happy right now!"`;
   } else if (state.emotionMatch === "PARTIAL") {
     redirectRules = `The reader identified one real feeling ("${state.detectedEmotion}"), but the character has MIXED feelings: "${state.missingNuance || state.expectedEmotion}".
-- Briefly validate what they noticed, but mention the other feeling in ONE smooth sentence (under 14 words).
-- All parts of your sentence must logically belong together! Never mash unrelated phrases together.
-- DO NOT end with a question mark (the follow-up question is already appended immediately after).
+- Briefly validate what they noticed in ONE short, natural sentence (under 12 words) that leads into the follow-up question.
+- DO NOT end with a question mark (the follow-up question is appended immediately after).
 - Start with ONE bracketed tag: [excited], [whisper], [curious].
 - Examples:
-  - "[excited] Yeah, he has a smart plan, but he still has to be super careful!"
-  - "[whisper] He's trying to act brave, but he is still worried inside!"`;
+  - "[excited] Yeah, he has a smart plan, though there's still more going on!"
+  - "[whisper] True, he's trying to act brave!"`;
   } else {
     // NONE / Missed MST completely (reader only described a physical action)
-    redirectRules = `The reader only described what is physically happening on the page and didn't mention any feelings!
-- Acknowledge what they noticed in ONE short, friendly phrase (under 8 words).
-- Speak in ONE clear, coherent thought where every part connects logically.
-- NEVER mash unrelated phrases together (e.g. NEVER say "Look at his face! Look at that board!").
-- DO NOT ask a question (the follow-up question is already appended immediately after).
+    redirectRules = `The reader described what happened in the story without mentioning how the characters feel or what they are thinking.
+- Acknowledge ONLY what the reader said or the main story action in ONE short, natural phrase (under 8 words) so it flows smoothly into the follow-up question below.
+- DO NOT invent random background details (like blankets, lamps, or toys).
+- DO NOT ask a question (the follow-up question is appended immediately after).
 - Start with ONE bracketed tag: [curious], [whisper].
 - Examples:
-  - "[curious] Yeah, he is holding that big wooden board!"
-  - "[whisper] Uh-huh, he made a wooden bridge across the floor!"
-  - "[giggling] Hehehe, yeah, he's leaving treats all down the stairs!"`;
+  - "[curious] Yeah, Mom and Dad looked under the bed!"
+  - "[whisper] Uh-huh, he's walking right across that board!"
+  - "[giggling] Hehehe, yeah, he left snacks all down the stairs!"`;
   }
 
   const systemPrompt = `You are Alice, a sweet 5-year-old child listening to an adult read a picture book to you.
 ${redirectRules}
 
 ### STRICT COHERENCE RULES:
-- Under 14 words total.
-- Speak in ONE clear, coherent thought where every part connects logically.
-- NEVER mash unrelated phrases together (e.g. NEVER say "Look at his face! Look at that board!").
-- Do NOT end with a question mark (the follow-up question is already appended).`;
+- PERSPECTIVE RULE: Even though the story text uses "I" and "my", YOU are Alice listening to the story—NOT the boy in the book! ALWAYS refer to the boy in third person ("he", "him", "his", "the boy"). NEVER speak as if you are the boy (NEVER say "I", "me", or "my" for what happens in the story, e.g., never say "under my bed" or "I hid").
+- Under 12 words total.
+- Your reaction will be immediately followed by this exact question: "${permanentFollowUp}"
+- Make sure your short reaction flows naturally right into that question!
+- Do NOT end with a question mark.`;
 
   const textPrompt = `Story page:
 "${state.storyPageText || ""}"
 
-Visual clues:
-"${state.visualSceneContext || ""}"
-
-Expected emotion:
-"${state.expectedEmotion || ""}"
-
 Reader said:
 "${state.transcript || ""}"
 
-Provide Alice's short reaction.`;
+Follow-up question that comes right after your reaction:
+"${permanentFollowUp}"
+
+Provide ONLY Alice's short reaction (do NOT repeat the follow-up question itself).`;
 
   let cleanReaction = "";
   try {
@@ -299,12 +298,8 @@ Provide Alice's short reaction.`;
     cleanReaction = cleanReaction.replace(/<[^>]+>/g, "").trim();
   } catch (err) {
     console.warn("Failed generating reaction with LLM:", err.message);
-    cleanReaction = "[curious] Are you sure? Look at his face, he looks super worried!";
+    cleanReaction = "[curious] Hmm, let's look closely at them!";
   }
-
-  // The follow-up question is PERMANENT and SAVED for this page, ensuring 100% consistency
-  const permanentFollowUp = state.permanentFollowUpQuestion ||
-    "How do you think the boy feels about what is happening?";
 
   // Combined spoken response for Orpheus TTS so Alice speaks reaction then the question smoothly
   const fullSpokenResponse = `${cleanReaction} ${permanentFollowUp}`.trim();

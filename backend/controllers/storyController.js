@@ -83,9 +83,10 @@ export const fetchPage = async (req, res) => {
 
     // Generate or retrieve cached avatar audio
     if (page.avatar_comment) {
-      if (commentAudioCache.has(page.id)) {
+      const cacheKey = `${page.id}:${page.avatar_comment}`;
+      if (commentAudioCache.has(cacheKey)) {
         commentAudioBase64 =
-          commentAudioCache.get(page.id);
+          commentAudioCache.get(cacheKey);
       } else {
         try {
           commentAudioBase64 = await generateSpeech(
@@ -93,7 +94,7 @@ export const fetchPage = async (req, res) => {
           );
 
           commentAudioCache.set(
-            page.id,
+            cacheKey,
             commentAudioBase64
           );
         } catch (audioErr) {

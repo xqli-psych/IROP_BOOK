@@ -104,13 +104,8 @@ export const analyzeReading = async (req, res) => {
       pageData?.mst_response ||
       "";
 
-    const activeVisualScene =
-      visualSceneContext ||
-      pageData?.avatar_comment ||
-      "";
+    const activeVisualScene = visualSceneContext || "";
 
-    // Text visual clues from avatar_comment are passed in visualSceneContext,
-    // avoiding large base64 image payloads that hit Groq's 7,000 ITPM rate limit.
     const pageImageUrl = "";
 
     // Use permanent book follow-up question from database or curated book map
