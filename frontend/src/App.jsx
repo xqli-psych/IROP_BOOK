@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 import WelcomePage from "./pages/WelcomePage";
 import SessionSetupPage from "./pages/SessionSetupPage";
@@ -9,11 +9,25 @@ import FinishedPage from "./pages/FinishedPage";
 import ResearcherDashboard from "./pages/ResearcherDashboard";
 import InstructionPage from "./pages/InstructionPage";
 
+import SettingsPage from "./pages/SettingsPage";
+import HistoryPage from "./pages/HistoryPage";
+
+import { preferences } from "./utils/readerPreferences";
+
 import "./App.css";
+import "./styles/ReaderOptions.css";
 
 function App() {
   const [screen, setScreen] = useState("welcome");
   const [selectedStory, setSelectedStory] = useState(null);
+
+  // Apply the saved text size preference
+  useEffect(() => {
+    document.documentElement.dataset.readerSize =
+      preferences().size;
+  }, [screen]);
+
+  // WELCOME PAGE
 
   if (screen === "welcome") {
     return (
@@ -24,6 +38,8 @@ function App() {
     );
   }
 
+  // RESEARCHER DASHBOARD
+
   if (screen === "researcher") {
     return (
       <ResearcherDashboard
@@ -31,6 +47,8 @@ function App() {
       />
     );
   }
+
+  // SESSION SETUP PAGE
 
   if (screen === "setup") {
     return (
@@ -41,9 +59,13 @@ function App() {
     );
   }
 
+  // STORY SELECTION PAGE
+
   if (screen === "selection") {
     return (
       <StorySelectionPage
+        onHistory={() => setScreen("history")}
+        onSettings={() => setScreen("settings")}
         onViewStory={(story) => {
           setSelectedStory(story);
           setScreen("preview");
@@ -51,6 +73,28 @@ function App() {
       />
     );
   }
+
+  // HISTORY PAGE
+
+  if (screen === "history") {
+    return (
+      <HistoryPage
+        onBack={() => setScreen("selection")}
+      />
+    );
+  }
+
+  // SETTINGS PAGE
+
+  if (screen === "settings") {
+    return (
+      <SettingsPage
+        onBack={() => setScreen("selection")}
+      />
+    );
+  }
+
+  // STORY PREVIEW PAGE
 
   if (screen === "preview") {
     return (
@@ -62,6 +106,8 @@ function App() {
     );
   }
 
+  // NARRATOR INSTRUCTION PAGE
+
   if (screen === "instructions") {
     return (
       <InstructionPage
@@ -70,6 +116,8 @@ function App() {
       />
     );
   }
+
+  // FINISHED PAGE
 
   if (screen === "finished") {
     return (
@@ -80,10 +128,14 @@ function App() {
     );
   }
 
+  // READING PAGE
+
   return (
     <ReadingPage
       story={selectedStory}
-      onFinish={() => setScreen("finished")}
+      onFinish={() => {
+        setScreen("finished");
+      }}
       onExit={() => setScreen("selection")}
     />
   );

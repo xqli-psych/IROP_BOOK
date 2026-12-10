@@ -1,4 +1,9 @@
-import { createOrGetSession, updateSessionProgress, updateSessionStory } from "../services/dbService.js";
+import {
+  createOrGetSession,
+  updateSessionProgress,
+  updateSessionStory,
+  getParticipantHistory
+} from "../services/dbService.js";
 
 export const loginSession = async (req, res) => {
   try {
@@ -43,5 +48,38 @@ export const linkStoryToSession = async (req, res) => {
   } catch (error) {
     console.error("Error linking story to session:", error);
     res.status(500).json({ error: "Failed to link story." });
+  }
+};
+
+// Retrieve previous reading sessions
+export const fetchParticipantHistory = async (req, res) => {
+  try {
+    const { sessionId } = req.params;
+
+    if (!sessionId) {
+      return res.status(400).json({
+        error: "Missing session ID."
+      });
+    }
+
+    const records = await getParticipantHistory(sessionId);
+
+    if (records === null) {
+      return res.status(404).json({
+        error: "Reading session not found."
+      });
+    }
+
+    res.json({
+      success: true,
+      data: records
+    });
+
+  } catch (error) {
+    console.error("Error retrieving history:", error);
+
+    res.status(500).json({
+      error: "Failed to retrieve reading history."
+    });
   }
 };

@@ -18,7 +18,8 @@ import {
 import {
   loginSession,
   updateProgress,
-  linkStoryToSession
+  linkStoryToSession,
+  fetchParticipantHistory
 } from "../controllers/sessionController.js";
 
 // Researcher imports
@@ -118,6 +119,12 @@ router.put(
 router.put(
   "/sessions/:sessionId/story",
   linkStoryToSession
+);
+
+// Retrieve participant reading history
+router.get(
+  "/sessions/:sessionId/history",
+  fetchParticipantHistory
 );
 
 export default router;
