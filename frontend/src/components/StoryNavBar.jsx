@@ -1,30 +1,20 @@
-import { Search, Star, Clock, Settings } from "lucide-react";
+import { Clock, Settings } from "lucide-react";
 
-// TODO: wire these up once the search/saved/history/settings screens exist.
-function StoryNavBar() {
+export default function StoryNavBar({
+  onHistory,
+  onSettings,
+}) {
   return (
     <nav className="story-nav-bar">
-      <button type="button">
-        <Search size={22} aria-hidden="true" />
-        Search
-      </button>
-
-      <button type="button">
-        <Star size={22} aria-hidden="true" />
-        Saved
-      </button>
-
-      <button type="button">
-        <Clock size={22} aria-hidden="true" />
+      <button type="button" onClick={onHistory}>
+        <Clock size={22} />
         History
       </button>
 
-      <button type="button">
-        <Settings size={22} aria-hidden="true" />
+      <button type="button" onClick={onSettings}>
+        <Settings size={22} />
         Settings
       </button>
     </nav>
   );
 }
-
-export default StoryNavBar;

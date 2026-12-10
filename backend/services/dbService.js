@@ -208,3 +208,78 @@ export async function updateSessionStory(
 
   if (error) throw error;
 }
+
+// Retrieve previous reading sessions for a participant
+export async function getParticipantHistory(sessionId) {
+  // Identify the participant from the current session
+  const { data: activeSession, error: sessionError } =
+    await supabase
+      .from("sessions")
+      .select("participation_id")
+      .eq("id", sessionId)
+      .maybeSingle();
+
+  if (sessionError) throw sessionError;
+
+  if (!activeSession?.participation_id) {
+    return null;
+  }
+
+  // Retrieve previous sessions for this participant
+  const { data, error } = await supabase
+    .from("sessions")
+    .select(`
+      id,
+      story_id,
+      current_page_number,
+      updated_at,
+      stories (
+        id,
+        title,
+        total_parts
+      )
+    `)
+    .eq(
+      "participation_id",
+      activeSession.participation_id
+    )
+    .not("story_id", "is", null)
+    .order("updated_at", { ascending: false });
+
+  if (error) throw error;
+
+  return (data || []).map((session) => {
+    const story = session.stories;
+
+    const totalParts = Number(
+      story?.total_parts || 0
+    );
+
+    const currentPage = Number(
+      session.current_page_number || 0
+    );
+
+    let status = "Not started";
+
+    if (currentPage > 0) {
+      status = "In progress";
+    }
+
+    if (
+      totalParts > 0 &&
+      currentPage >= totalParts
+    ) {
+      status = "Final page reached";
+    }
+
+    return {
+      id: session.id,
+      storyId: session.story_id,
+      title: story?.title || "Unknown story",
+      currentPage,
+      totalParts,
+      status,
+      date: session.updated_at
+    };
+  });
+}

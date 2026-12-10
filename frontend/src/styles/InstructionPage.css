@@ -1,3 +1,7 @@
+/* =========================
+   NARRATOR PAGE
+   ========================= */
+
 .narrator-instructions {
   position: fixed;
   inset: 0;
@@ -17,21 +21,42 @@
   overflow-x: hidden;
 
   font-family: inherit;
+
+  --avatar-height: 44dvh;
+  --avatar-width: 420px;
 }
 
 .narrator-instructions * {
   box-sizing: border-box;
 }
 
+/* =========================
+   RESPONSIVE AVATAR SETTINGS
+   ========================= */
+
+:root[data-reader-size="Large"]
+.narrator-instructions {
+  --avatar-height: 48dvh;
+  --avatar-width: 460px;
+}
+
+:root[data-reader-size="Extra large"]
+.narrator-instructions {
+  --avatar-height: 52dvh;
+  --avatar-width: 500px;
+}
+
+/* =========================
+   HEADER
+   ========================= */
 
 .narrator-header {
   position: relative;
-
   flex-shrink: 0;
 
   background: #f2d2a0;
 
-  padding: 24px 120px;
+  padding: 16px 150px;
 
   text-align: center;
 
@@ -39,12 +64,13 @@
 }
 
 .narrator-header h1 {
-  margin: 0 0 10px;
+  margin: 0 0 6px;
 
-  font-size: clamp(30px, 4vw, 48px);
+  font-size: calc(
+    32px * var(--reader-scale, 1)
+  );
 
   font-weight: 800;
-
   line-height: 1.15;
 
   color: #392e22;
@@ -53,37 +79,41 @@
 .narrator-header p {
   margin: 0;
 
-  font-size: clamp(18px, 2vw, 24px);
+  font-size: calc(
+    17px * var(--reader-scale, 1)
+  );
 
-  line-height: 1.4;
+  line-height: 1.35;
 }
 
-
+/* =========================
+   BACK BUTTON
+   ========================= */
 
 .narrator-back {
   position: absolute;
 
-  top: 24px;
-  left: 24px;
+  top: 16px;
+  left: 20px;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
   gap: 8px;
-
-  padding: 10px 18px;
+  padding: 10px 16px;
 
   background: #fff7eb;
-
   color: #392e22;
 
   border: 1px solid #b99567;
   border-radius: 10px;
 
-  font-size: 17px;
-  font-weight: 600;
+  font-size: calc(
+    16px * var(--reader-scale, 1)
+  );
 
+  font-weight: 600;
   cursor: pointer;
 }
 
@@ -91,29 +121,34 @@
   background: #f6e5cb;
 }
 
+/* =========================
+   MAIN CONTENT
+   ========================= */
 
 .narrator-body {
-  flex: 1;
+  flex: 1 0 auto;
 
   width: 100%;
   max-width: 1500px;
 
   margin: 0 auto;
 
-  padding: clamp(16px, 3vw, 40px);
+  padding: 18px 32px;
 
   display: grid;
 
   grid-template-columns:
-    minmax(220px, 0.85fr)
-    minmax(0, 1.5fr);
+    minmax(0, 1fr)
+    minmax(0, 2fr);
 
   align-items: center;
 
-  gap: clamp(20px, 4vw, 60px);
+  gap: 28px;
 }
 
-
+/* =========================
+   CHILD AVATAR
+   ========================= */
 
 .narrator-avatar {
   position: relative;
@@ -131,14 +166,21 @@
   display: block;
 
   width: 100%;
+  max-width: var(--avatar-width);
 
-  max-width: 420px;
-
-  height: clamp(220px, 48vh, 480px);
+  height: clamp(
+    180px,
+    var(--avatar-height),
+    520px
+  );
 
   object-fit: contain;
-  object-position: center;
+  object-position: center bottom;
 }
+
+/* =========================
+   AVATAR SPEECH BUBBLE
+   ========================= */
 
 .narrator-speech {
   position: relative;
@@ -146,41 +188,51 @@
   width: fit-content;
   max-width: 100%;
 
-  margin-top: 12px;
+  margin-top: 8px;
 
-  padding: 14px 20px;
+  padding: 10px 16px;
 
   background: #ffffff;
 
   border: 2px solid #e8c28f;
   border-radius: 16px;
 
-  font-size: clamp(16px, 1.6vw, 21px);
+  font-size: calc(
+    16px * var(--reader-scale, 1)
+  );
+
+  line-height: 1.35;
 
   text-align: center;
 
   box-shadow: 0 3px 5px rgba(0, 0, 0, 0.06);
 }
 
-
+/* =========================
+   INSTRUCTION SECTION
+   ========================= */
 
 .narrator-steps {
   display: flex;
   flex-direction: column;
 
-  gap: 14px;
+  gap: 10px;
 
   width: 100%;
+  min-width: 0;
 }
+
+/* =========================
+   INSTRUCTION CARDS
+   ========================= */
 
 .narrator-card {
   display: flex;
 
   align-items: flex-start;
 
-  gap: 18px;
-
-  padding: clamp(14px, 1.8vw, 24px);
+  gap: 12px;
+  padding: 14px 18px;
 
   background: #ffffff;
 
@@ -190,6 +242,15 @@
   box-shadow: 0 3px 5px rgba(0, 0, 0, 0.04);
 }
 
+.narrator-card > div:last-child {
+  flex: 1;
+  min-width: 0;
+}
+
+/* =========================
+   STEP NUMBERS
+   ========================= */
+
 .narrator-number {
   flex-shrink: 0;
 
@@ -197,56 +258,78 @@
   align-items: center;
   justify-content: center;
 
-  width: 44px;
-  height: 44px;
+  width: calc(
+    32px * var(--reader-scale, 1)
+  );
+
+  height: calc(
+    32px * var(--reader-scale, 1)
+  );
 
   border-radius: 50%;
 
   background: #dfd0f2;
-
   color: #392e22;
 
-  font-size: 24px;
+  font-size: calc(
+    18px * var(--reader-scale, 1)
+  );
+
   font-weight: 800;
 }
 
-.narrator-card h2 {
-  margin: 0 0 6px;
+/* =========================
+   INSTRUCTION TEXT
+   ========================= */
 
-  font-size: clamp(20px, 2vw, 27px);
+.narrator-card h2 {
+  margin: 0 0 5px;
+
+  font-size: calc(
+    20px * var(--reader-scale, 1)
+  );
 
   font-weight: 750;
-
   line-height: 1.2;
 
   color: #392e22;
 }
 
-.narrator-card p {
+:root .narrator-instructions .narrator-card p {
   margin: 0;
 
-  font-size: clamp(16px, 1.5vw, 21px);
+  font-size: calc(
+    18px * var(--reader-scale, 1)
+  );
 
-  line-height: 1.45;
+  line-height: 1.35;
 
   color: #392e22;
+
+  overflow-wrap: break-word;
 }
 
+/* =========================
+   REMINDER TEXT
+   ========================= */
 
-
-.narrator-note {
+:root .narrator-instructions .narrator-note {
   margin: 2px 0;
 
-  font-size: clamp(16px, 1.5vw, 19px);
+  font-size: calc(
+    16px * var(--reader-scale, 1)
+  );
 
-  line-height: 1.4;
+  line-height: 1.35;
 
   text-align: center;
 
   color: #695844;
 }
 
-
+/* =========================
+   START READING BUTTON
+   ========================= */
 
 .narrator-start {
   display: flex;
@@ -254,24 +337,27 @@
   align-items: center;
   justify-content: center;
 
+  flex-shrink: 0;
+
   gap: 12px;
 
   width: 100%;
+  min-height: 52px;
 
-  min-height: 56px;
-
-  padding: 14px 24px;
+  padding: 12px 20px;
 
   background: #a9e8b4;
-
   color: #203d27;
 
   border: 1px solid #8ebd94;
   border-radius: 12px;
 
-  font-size: clamp(20px, 2vw, 25px);
+  font-size: calc(
+    20px * var(--reader-scale, 1)
+  );
 
   font-weight: 750;
+  line-height: 1.3;
 
   cursor: pointer;
 
@@ -284,67 +370,104 @@
   background: #96dba3;
 }
 
+.narrator-start svg {
+  flex-shrink: 0;
+}
+
 .narrator-instructions button:focus-visible {
   outline: 3px solid #75599e;
   outline-offset: 3px;
 }
 
+/* =========================
+   SHORTER LAPTOP SCREENS
+   ========================= */
 
-
-@media (max-height: 800px) and (min-width: 801px) {
+@media (max-height: 850px) and (min-width: 801px) {
 
   .narrator-header {
-    padding-top: 18px;
-    padding-bottom: 18px;
+    padding-top: 12px;
+    padding-bottom: 12px;
   }
 
   .narrator-body {
-    padding: 20px 32px;
-    gap: 30px;
+    padding: 14px 28px;
+    gap: 24px;
   }
 
   .narrator-steps {
-    gap: 10px;
+    gap: 8px;
   }
 
   .narrator-card {
-    padding: 14px 18px;
+    padding: 10px 14px;
   }
 
-  .narrator-avatar img {
-    height: 44vh;
+  .narrator-speech {
+    padding: 8px 12px;
   }
 
   .narrator-start {
-    min-height: 50px;
-    padding: 10px 20px;
+    min-height: 48px;
+    padding: 10px 18px;
   }
-
 }
 
+/* =========================
+   EXTRA LARGE TEXT LAYOUT
+   ========================= */
 
+:root[data-reader-size="Extra large"]
+.narrator-body {
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 2fr);
+
+  gap: 20px;
+}
+
+:root[data-reader-size="Extra large"]
+.narrator-card {
+  padding: 10px 14px;
+}
+
+:root[data-reader-size="Extra large"]
+.narrator-steps {
+  gap: 8px;
+}
+
+/* =========================
+   TABLETS AND SMALL SCREENS
+   ========================= */
 
 @media (max-width: 800px) {
 
   .narrator-header {
-    padding: 75px 20px 20px;
+    padding: 70px 16px 16px;
   }
 
   .narrator-back {
-    top: 16px;
-    left: 16px;
+    top: 12px;
+    left: 12px;
   }
 
+  .narrator-body,
+  :root[data-reader-size="Extra large"]
   .narrator-body {
     grid-template-columns: 1fr;
 
-    gap: 20px;
-
-    padding: 20px;
+    gap: 16px;
+    padding: 16px;
   }
 
   .narrator-avatar img {
-    height: 200px;
+    max-width: 320px;
+
+    height: clamp(
+      180px,
+      35dvh,
+      300px
+    );
   }
 
   .narrator-speech {
@@ -352,14 +475,10 @@
   }
 
   .narrator-card {
-    padding: 16px;
+    padding: 12px;
   }
 
-  .narrator-number {
-    width: 36px;
-    height: 36px;
-
-    font-size: 20px;
+  .narrator-start {
+    margin-bottom: 10px;
   }
-
 }

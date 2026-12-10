@@ -1,0 +1,751 @@
+/* =========================
+   GENERAL PAGE LAYOUT
+   ========================= */
+
+.reader-options {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+/* =========================
+   PAGE HEADER
+   ========================= */
+
+.reader-header {
+  position: relative;
+  text-align: center;
+  padding: 24px 20px;
+  background: linear-gradient(
+    120deg,
+    #ffe0aa,
+    #f8d7bd 55%,
+    #e8dcfb
+  );
+  box-shadow: 0 6px 18px rgba(79, 53, 89, 0.09);
+}
+
+.reader-header h1 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 48px);
+}
+
+.reader-header p {
+  margin: 6px 0;
+  color: var(--color-muted);
+  font-size: 20px;
+}
+
+.reader-header button {
+  position: absolute;
+  left: 24px;
+  top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-paper);
+  border: 0;
+  border-radius: 14px;
+  padding: 12px 20px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* =========================
+   PAGE CONTENT
+   ========================= */
+
+.reader-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  width: min(100%, 1000px);
+  margin: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.reader-card {
+  background: var(--color-paper);
+  border: 2px solid var(--color-border);
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+}
+
+.reader-card h2 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.reader-card p {
+  margin: 6px 0 12px;
+  color: var(--color-muted);
+  font-size: 19px;
+}
+
+/* =========================
+   SETTINGS BUTTONS
+   ========================= */
+
+.reader-choices {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.reader-choices button {
+  flex: 1;
+  min-width: 120px;
+  min-height: 54px;
+  background: var(--color-cream);
+  border: 2px solid var(--color-border);
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.reader-choices button[aria-pressed="true"] {
+  background: var(--color-peach);
+  border-color: var(--color-ink);
+}
+
+.reader-choices button:hover {
+  border-color: var(--color-ink);
+}
+
+.reader-choices button:focus-visible,
+.reader-done:focus-visible,
+.reader-header button:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 4px;
+}
+
+/* =========================
+   TEXT SIZE PREVIEW
+   ========================= */
+
+.reader-preview {
+  background: var(--color-cream);
+  padding: 16px;
+  border-radius: 14px;
+  margin-top: 18px;
+}
+
+.reader-preview p {
+  color: var(--color-ink);
+  margin: 4px 0;
+  font-weight: 700;
+}
+
+/* =========================
+   DONE BUTTON
+   ========================= */
+
+.reader-done {
+  align-self: center;
+  background: var(--color-mint);
+  border: 0;
+  border-radius: 14px;
+  min-height: 54px;
+  padding: 12px 70px;
+  font-size: 22px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* =========================
+   READING HISTORY
+   ========================= */
+
+.reader-history {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+}
+
+.reader-history img {
+  width: 120px;
+  border-radius: 12px;
+}
+
+.reader-history .reader-completed {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #24633a;
+}
+
+.reader-total {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+   ========================= */
+
+@media (max-width: 600px) {
+  .reader-header button {
+    position: static;
+    margin-bottom: 8px;
+  }
+
+  .reader-body {
+    padding: 14px;
+  }
+
+  .reader-card {
+    padding: 16px;
+  }
+
+  .reader-history img {
+    width: 80px;
+  }
+}
+
+/* =========================
+   READING TEXT ACCESSIBILITY
+   ========================= */
+
+:root {
+  --reader-scale: 1;
+}
+
+:root[data-reader-size="Standard"] {
+  --reader-scale: 1;
+}
+
+:root[data-reader-size="Large"] {
+  --reader-scale: 1.25;
+}
+
+:root[data-reader-size="Extra large"] {
+  --reader-scale: 1.5;
+}
+
+/* =========================
+   READING PAGE HEADER
+   ========================= */
+
+/* Story title */
+
+:root .top-center h1 {
+  font-size: calc(28px * var(--reader-scale));
+}
+
+/* Progress and page number */
+
+:root .top-center {
+  font-size: calc(14px * var(--reader-scale));
+}
+
+:root .top-center div,
+:root .top-center span {
+  font-size: calc(14px * var(--reader-scale));
+}
+
+/* =========================
+   READING NAVIGATION BUTTONS
+   ========================= */
+
+/* Back, Skip for now, Next, Pause/End Session */
+
+:root[data-reader-size="Large"]
+  .app:has(.reading-main) button {
+  font-size: 19px !important;
+  white-space: normal;
+}
+
+:root[data-reader-size="Extra large"]
+  .app:has(.reading-main) button {
+  font-size: 23px !important;
+  white-space: normal;
+}
+
+/* Continue button */
+
+:root .mst-continue-btn {
+  font-size: calc(18px * var(--reader-scale));
+}
+
+/* Finish reading button */
+
+:root .finished-reading-btn {
+  font-size: calc(21px * var(--reader-scale));
+}
+
+/* =========================
+   MST PROMPTS
+   ========================= */
+
+/* Main question */
+
+:root .mst-question {
+  font-size: calc(25px * var(--reader-scale));
+  line-height: 1.35;
+}
+
+/* Prompt labels and conversation badges */
+
+:root :is(
+  .mst-badge,
+  .mst-question-badge,
+  .mst-quote-author,
+  .mst-reaction-badge,
+  .comment-author-badge
+) {
+  font-size: calc(13px * var(--reader-scale));
+}
+
+/* =========================
+   ANSWER INPUT
+   ========================= */
+
+:root .mst-answer-label {
+  font-size: calc(15px * var(--reader-scale));
+}
+
+:root .mst-answer-row input,
+:root .mst-answer-row textarea {
+  font-size: calc(16px * var(--reader-scale));
+  min-height: calc(42px * var(--reader-scale));
+}
+
+:root .mst-answer-row input::placeholder,
+:root .mst-answer-row textarea::placeholder {
+  font-size: inherit;
+}
+
+/* =========================
+   AI AVATAR RESPONSES
+   ========================= */
+
+:root .comment-text,
+:root .mst-reaction-panel p {
+  font-size: calc(18px * var(--reader-scale));
+  line-height: 1.4;
+}
+
+:root .mst-quote-text {
+  font-size: calc(15px * var(--reader-scale));
+}
+
+/* =========================
+   TRANSCRIPT PANEL
+   ========================= */
+
+:root .transcript-panel {
+  font-size: calc(18px * var(--reader-scale));
+}
+
+:root .transcript-panel h3 {
+  font-size: calc(20px * var(--reader-scale));
+}
+
+:root .transcript-panel p {
+  font-size: calc(18px * var(--reader-scale));
+}
+
+/* =========================
+   PAUSE SCREEN
+   ========================= */
+
+:root .paused-label {
+  font-size: calc(32px * var(--reader-scale));
+}
+
+/* =========================
+   NARRATOR INSTRUCTIONS
+   ========================= */
+
+:root .narrator-card p,
+:root .narrator-speech,
+:root .narrator-note {
+  font-size: calc(18px * var(--reader-scale));
+  line-height: 1.5;
+}
+
+/* =========================
+   FINISHED PAGE
+   ========================= */
+
+:root .finished-message p {
+  font-size: calc(18px * var(--reader-scale));
+  line-height: 1.5;
+}
+
+/* =========================
+   ADAPTIVE READING HEADER
+   ========================= */
+
+/* Allow the header to grow with text size */
+
+:root .top-bar {
+  height: auto !important;
+  min-height: calc(84px * var(--reader-scale, 1));
+  flex-shrink: 0;
+  box-sizing: border-box;
+  padding: 12px 32px;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Keep the story title and progress centred */
+
+:root .top-bar .top-center {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+:root .top-bar .top-center h1 {
+  margin: 0;
+  font-size: calc(28px * var(--reader-scale, 1));
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+/* Pause/End Session button */
+
+:root .top-bar .pause-btn {
+  flex-shrink: 0;
+  height: auto;
+  min-height: calc(48px * var(--reader-scale, 1));
+  padding: 10px 18px;
+  font-size: calc(16px * var(--reader-scale, 1)) !important;
+  line-height: 1.3;
+  white-space: normal;
+  align-items: center;
+  justify-content: center;
+}
+
+:root .top-bar .pause-btn svg {
+  flex-shrink: 0;
+}
+
+/* Progress section */
+
+:root .top-bar .progress-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  font-size: calc(14px * var(--reader-scale, 1));
+  line-height: 1.4;
+}
+
+:root .top-bar .progress-row span {
+  white-space: nowrap;
+  font-size: calc(14px * var(--reader-scale, 1));
+}
+
+/* Progress bar */
+
+:root .top-bar .progress-track {
+  width: 280px;
+  max-width: 40%;
+  height: calc(14px * var(--reader-scale, 1));
+  flex-shrink: 1;
+  border-radius: 999px;
+}
+
+:root .top-bar .progress-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+/* Balance the header layout */
+
+:root .top-bar .continue-btn-spacer {
+  width: calc(145px * var(--reader-scale, 1));
+  flex-shrink: 0;
+}
+
+/* Continue button */
+
+:root .top-bar .continue-btn {
+  height: auto;
+  flex-shrink: 0;
+  font-size: calc(20px * var(--reader-scale, 1));
+  line-height: 1.3;
+}
+
+/* Keep the pause overlay below the enlarged header */
+
+:root .paused-overlay {
+  top: 0;
+}
+
+/* Responsive layout for smaller screens */
+
+@media (max-width: 900px) {
+  :root .top-bar {
+    padding: 12px 16px;
+    gap: 12px;
+  }
+
+  :root .top-bar .continue-btn-spacer {
+    display: none;
+  }
+
+  :root .top-bar .top-center h1 {
+    font-size: calc(22px * var(--reader-scale, 1));
+  }
+}
+
+@media (max-width: 600px) {
+  :root .top-bar {
+    flex-wrap: wrap;
+  }
+
+  :root .top-bar .top-center {
+    flex-basis: 100%;
+  }
+}
+
+/* =========================
+   ADAPTIVE READING LAYOUT
+   ========================= */
+
+/* Keep the entire reading page within the viewport */
+
+.app:has(.reading-layout) {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Allow the header to occupy its required height */
+
+.app:has(.reading-layout) > .top-bar {
+  flex: 0 0 auto;
+}
+
+/* Use the remaining available screen height */
+
+:root .reading-layout {
+  flex: 1 1 0;
+
+  height: auto !important;
+  min-height: 0 !important;
+
+  position: relative;
+  overflow: hidden;
+
+  box-sizing: border-box;
+}
+
+/* Keep the main reading area inside the layout */
+
+:root .reading-main {
+  flex: 1;
+
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* Allow the storybook to fit the available space */
+
+:root .story-book {
+  min-height: 0;
+  max-height: 100%;
+}
+
+:root .story-book img {
+  max-width: 100%;
+  max-height: 100%;
+
+  object-fit: contain;
+}
+
+/* Keep the answer box above the bottom edge */
+
+:root .mst-bottom-row {
+  bottom: 12px;
+  box-sizing: border-box;
+}
+
+/* Keep the avatar response inside the screen */
+
+:root .avatar-comment {
+  bottom: 12px;
+  box-sizing: border-box;
+}
+
+/* Allow answer panels to expand with text */
+
+:root .mst-answer-panel {
+  height: auto;
+  min-height: 0;
+}
+
+/* Allow longer AI responses to remain readable */
+
+:root .mst-reaction-panel {
+  height: auto;
+  min-height: 110px;
+  max-height: 35dvh;
+
+  overflow-y: auto;
+}
+
+/* Keep the finish button inside the viewport */
+
+:root .reading-finish-bar {
+  bottom: 12px;
+}
+
+/* Keep the transcript drawer within the reading area */
+
+:root .transcript-drawer {
+  max-height: 100%;
+  min-height: 0;
+}
+
+:root .transcript-panel {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+/* =========================
+   SHORTER LAPTOP SCREENS
+   ========================= */
+
+@media (max-height: 850px) {
+
+  :root .mst-question-panel {
+    padding: 16px 24px;
+  }
+
+  :root .mst-answer-panel {
+    padding: 12px 18px;
+  }
+
+  :root .avatar-frame {
+    height: 120px;
+  }
+
+  :root .mst-bottom-row,
+  :root .avatar-comment {
+    bottom: 10px;
+  }
+}
+
+
+.reader-history {
+  align-items: center;
+  gap: 24px;
+  flex-shrink: 0;
+}
+
+.reader-history-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.reader-history img {
+  width: 120px;
+  height: auto;
+  flex-shrink: 0;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+.reader-in-progress {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #92631d !important;
+  font-weight: 600;
+}
+
+.reader-completed {
+  font-weight: 600;
+}
+
+.reader-history-progress {
+  width: 100%;
+  max-width: 380px;
+  height: 12px;
+
+  background: #eee4d6;
+
+  border-radius: 999px;
+  overflow: hidden;
+
+  margin: 12px 0 8px;
+}
+
+.reader-history-fill {
+  height: 100%;
+
+  background: #bca5db;
+
+  border-radius: 999px;
+
+  transition: width 0.3s ease;
+}
+
+.reader-history-fill.completed {
+  background: #8dcda0;
+}
+
+.reader-history-date {
+  font-size: 16px !important;
+  opacity: 0.85;
+}
+
+.reader-summary-divider {
+  height: 1px;
+  background: #e5d8c7;
+  margin: 14px 0;
+}
+
+.reader-total {
+  gap: 16px;
+  align-items: center;
+  font-size: 19px;
+}
+
+.reader-history h2 {
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 600px) {
+
+  .reader-history {
+    gap: 14px;
+  }
+
+  .reader-history img {
+    width: 80px;
+  }
+
+  .reader-history h2 {
+    font-size: 20px;
+  }
+
+}
