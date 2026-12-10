@@ -24,27 +24,42 @@ function SessionSetupPage({ onContinue, onBack }) {
 
     try {
       const response = await apiClient.loginSession(
-        sessionCode,
-        participationId
+        sessionCode.trim(),
+        participationId.trim()
       );
 
-      if (response.success && response.data) {
+      if (response.success && response.data?.id) {
+
+        // Preserve the existing session functionality
         saveSession(response.data.id);
 
+        // Store the session ID for the History page
+        sessionStorage.setItem(
+          "activeSessionId",
+          String(response.data.id)
+        );
+
+        // Store the participant ID
         sessionStorage.setItem(
           "readerId",
           participationId.trim()
         );
 
+        console.log("Reading session successfully saved.");
+
         onContinue();
+
       } else {
         setError("Invalid session code.");
       }
+
     } catch (err) {
       console.error(err);
+
       setError(
         "Failed to connect to the server. Please try again."
       );
+
     } finally {
       setIsLoading(false);
     }
@@ -52,6 +67,7 @@ function SessionSetupPage({ onContinue, onBack }) {
 
   return (
     <div className="app session-page">
+
       <header className="session-header">
         <h1>Let’s Get Started</h1>
 
@@ -62,7 +78,9 @@ function SessionSetupPage({ onContinue, onBack }) {
       </header>
 
       <div className="session-form">
+
         <div className="session-field">
+
           <label htmlFor="participation-id">
             Participation ID:
           </label>
@@ -77,9 +95,11 @@ function SessionSetupPage({ onContinue, onBack }) {
             }
             disabled={isLoading}
           />
+
         </div>
 
         <div className="session-field">
+
           <label htmlFor="session-code">
             Session code:
           </label>
@@ -94,6 +114,7 @@ function SessionSetupPage({ onContinue, onBack }) {
             }
             disabled={isLoading}
           />
+
         </div>
 
         {error && (
@@ -113,9 +134,11 @@ function SessionSetupPage({ onContinue, onBack }) {
           This helps us save your reading activity for this
           session.
         </p>
+
       </div>
 
       <div className="session-actions">
+
         <button
           className="back-action"
           onClick={onBack}
@@ -132,7 +155,9 @@ function SessionSetupPage({ onContinue, onBack }) {
         >
           {isLoading ? "Connecting..." : "Continue"}
         </button>
+
       </div>
+
     </div>
   );
 }

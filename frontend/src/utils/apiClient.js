@@ -15,16 +15,14 @@ export const apiClient = {
     return res.json();
   },
 
-  // Fetch the actual ordered story sequence
+  // Fetch the ordered story sequence
   getStorySequence: async (storyId) => {
     const res = await fetch(
       `${BASE_URL}/stories/${storyId}/sequence`
     );
 
     if (!res.ok) {
-      throw new Error(
-        "Failed to load story sequence"
-      );
+      throw new Error("Failed to load story sequence");
     }
 
     return res.json();
@@ -43,7 +41,7 @@ export const apiClient = {
     return res.json();
   },
 
-  // Create a new reading session
+  // Create or retrieve a reading session
   loginSession: async (
     sessionCode,
     participationId
@@ -89,9 +87,7 @@ export const apiClient = {
     );
 
     if (!res.ok) {
-      throw new Error(
-        "Failed to link story to session"
-      );
+      throw new Error("Failed to link story to session");
     }
 
     return res.json();
@@ -118,9 +114,7 @@ export const apiClient = {
     );
 
     if (!res.ok) {
-      throw new Error(
-        "Failed to update progress"
-      );
+      throw new Error("Failed to update progress");
     }
 
     return res.json();
@@ -137,8 +131,26 @@ export const apiClient = {
     );
 
     if (!res.ok) {
+      throw new Error("Failed to analyze reading");
+    }
+
+    return res.json();
+  },
+
+  // Retrieve previous reading sessions
+  getReadingHistory: async (sessionId) => {
+    const res = await fetch(
+      `${BASE_URL}/sessions/${encodeURIComponent(sessionId)}/history`,
+      {
+        cache: "no-store"
+      }
+    );
+
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+
       throw new Error(
-        "Failed to analyze reading"
+        body.error || "Failed to load reading history"
       );
     }
 

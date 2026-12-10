@@ -21,10 +21,29 @@
   overflow-x: hidden;
 
   font-family: inherit;
+
+  --avatar-height: 44dvh;
+  --avatar-width: 420px;
 }
 
 .narrator-instructions * {
   box-sizing: border-box;
+}
+
+/* =========================
+   RESPONSIVE AVATAR SETTINGS
+   ========================= */
+
+:root[data-reader-size="Large"]
+.narrator-instructions {
+  --avatar-height: 48dvh;
+  --avatar-width: 460px;
+}
+
+:root[data-reader-size="Extra large"]
+.narrator-instructions {
+  --avatar-height: 52dvh;
+  --avatar-width: 500px;
 }
 
 /* =========================
@@ -119,8 +138,8 @@
   display: grid;
 
   grid-template-columns:
-    minmax(180px, 0.75fr)
-    minmax(0, 1.65fr);
+    minmax(0, 1fr)
+    minmax(0, 2fr);
 
   align-items: center;
 
@@ -147,12 +166,16 @@
   display: block;
 
   width: 100%;
-  max-width: 340px;
+  max-width: var(--avatar-width);
 
-  height: clamp(150px, 36dvh, 380px);
+  height: clamp(
+    180px,
+    var(--avatar-height),
+    520px
+  );
 
   object-fit: contain;
-  object-position: center;
+  object-position: center bottom;
 }
 
 /* =========================
@@ -380,10 +403,6 @@
     padding: 10px 14px;
   }
 
-  .narrator-avatar img {
-    height: 32dvh;
-  }
-
   .narrator-speech {
     padding: 8px 12px;
   }
@@ -399,26 +418,21 @@
    ========================= */
 
 :root[data-reader-size="Extra large"]
-  .narrator-body {
+.narrator-body {
   grid-template-columns:
-    minmax(160px, 0.6fr)
-    minmax(0, 1.8fr);
+    minmax(0, 1fr)
+    minmax(0, 2fr);
 
   gap: 20px;
 }
 
 :root[data-reader-size="Extra large"]
-  .narrator-avatar img {
-  height: 30dvh;
-}
-
-:root[data-reader-size="Extra large"]
-  .narrator-card {
+.narrator-card {
   padding: 10px 14px;
 }
 
 :root[data-reader-size="Extra large"]
-  .narrator-steps {
+.narrator-steps {
   gap: 8px;
 }
 
@@ -439,17 +453,21 @@
 
   .narrator-body,
   :root[data-reader-size="Extra large"]
-    .narrator-body {
+  .narrator-body {
     grid-template-columns: 1fr;
 
     gap: 16px;
     padding: 16px;
   }
 
-  .narrator-avatar img,
-  :root[data-reader-size="Extra large"]
-    .narrator-avatar img {
-    height: 180px;
+  .narrator-avatar img {
+    max-width: 320px;
+
+    height: clamp(
+      180px,
+      35dvh,
+      300px
+    );
   }
 
   .narrator-speech {
